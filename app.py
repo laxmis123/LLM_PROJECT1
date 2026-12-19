@@ -9,7 +9,7 @@ difficulty = st.selectbox("Difficulty",["Beginner", "Intermediate", "Advanced"])
 mymodel = st.selectbox("Model", ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"])
 num_questions = st.slider("Number of Interview Questions", min_value=1, max_value=10, value=5, step=1)
 key = st.secrets['GROQ_API_KEY']
-prompt = "Give 5 Frequently asked Interview Questions with Answers for the job role" + role + "with" + difficulty + "difficulty level"
+prompt = f"Generate exactly {num_questions} interview questions with detailed answers for the job role {role} at {difficulty} difficulty level. Number every question from 1 to {num_questions}. Do not stop at 5 questions. Generate all {num_questions} questions."
 client = Groq(api_key = key)
 if st.button("Generate"):
   response = client.chat.completions.create(
