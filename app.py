@@ -6,5 +6,23 @@ st.caption("Launched by Laxmi K S")
 st.caption("Practice interviews with AI-generated question and answers for interviews")
 role = st.selectbox("Job role" , ["Python Developer", "ML Developer", "Data Analyst", "Software Engineer", "DevOps Engineer", "Network Engineer"])
 role = st.selectbox("Difficulty",["Beginner", "Intermediate", "Advance"])
-model = st.selectbox("Model",["qwen/qwen3.8-27b", "openai/gpt-oss-20b", "openai/gpt-oss-120b"])
+mymodel = st.selectbox("Model",["qwen/qwen3.8-27b", "openai/gpt-oss-20b", "openai/gpt-oss-120b"])
 key = st.secrets['GROQ_API_KEY']
+prompt = "Give 5 Frequentl asked Interview Questions with Answers for the job role" + role + " with " + difficulty + "difficulty level"
+client = Groq(api_key = key)
+if st.button("Generate"):
+  response = client.chat.completions.create(
+    model = mymodel,
+    messages=[
+        {
+            "role": "system",
+            "content": "You are an expert and experienced Technical Interviwer"
+        },
+        {
+            "role": "user",
+            "content": prompt
+        }],
+
+    temperature = 0.3
+)
+  st.write(resonse.choices[0].message.content)
