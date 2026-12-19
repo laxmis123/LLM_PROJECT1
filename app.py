@@ -4,34 +4,23 @@ st.set_page_config(page_title = "myapp_llm", layout = "centered")
 st.title("AI Interview Assistant")
 st.caption("Launched by Laxmi K S")
 st.caption("This application generates Questions and Answers for Interviews")
+logy")
+   
 st.sidebar.title("🚀 AI Interview Assistant")
 
-page = st.sidebar.radio(
-    "Choose Page",
-    ["🏠 Info", "👤 My Profile"]
-)
+st.sidebar.markdown("---")
 
-if page == "🏠 Info":
-    st.title("🤖 AI Interview Assistant")
-    st.caption("Your Personal Interview Preparation Partner")
-    st.info("Prepare for your dream job with AI-generated interview questions and answers.")
+st.sidebar.subheader("👤 My Profile")
+st.sidebar.markdown("### Laxmi K S")
+st.sidebar.caption("Aspiring AI Engineer")
 
-elif page == "👤 My Profile":
-    st.title("✨ My Profile")
+st.sidebar.write("🆔 USN: 1SV24AI023")
+st.sidebar.write("🏫 Shridevi Institute of Engineering and Technology")
+st.sidebar.write("💻 Department: AI & ML")
 
-    st.markdown("## 👩‍💻 Laxmi K S")
-    st.write("🌟 Aspiring AI Engineer")
-
-    st.divider()
-
-    st.subheader("🎓 Academic Details")
-    st.write("🆔 **USN:** 1SV24AI023")
-    st.write("🏫 **College:** Shridevi Institute of Engineering and Technology")
-    st.write("💻 **Department:** Artificial Intelligence & Machine Learning")
-
-    st.divider()
-
-    st.success("💡 Learn Today | Lead Tomorrow 🚀")
+st.sidebar.markdown("---")
+st.sidebar.info("Learn Today | Lead Tomorrow 🚀")
+```
 role = st.selectbox("Job role", ["Python Developer", "ML Developer", "Data Analyst", "Software Engineer", "Network Engineer"])
 difficulty = st.selectbox("Difficulty",["Beginner", "Intermediate", "Advanced"])
 mymodel = st.selectbox("Model", ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"])
