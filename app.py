@@ -8,7 +8,7 @@ role = st.selectbox("Job role" , ["Python Developer", "ML Developer", "Data Anal
 difficulty = st.selectbox("Difficulty",["Beginner", "Intermediate", "Advance"])
 mymodel = st.selectbox("Model",["qwen/qwen3.8-27b", "openai/gpt-oss-20b", "openai/gpt-oss-120b"])
 key = st.secrets['GROQ_API_KEY']
-prompt = "Give 5 Frequentl asked Interview Questions with Answers for the job role" + role + " with " + difficulty + "difficulty level"
+prompt = "Give 5 Frequently asked Interview Questions with Answers for the job role" + role + " with " + difficulty + "difficulty level"
 client = Groq(api_key = key)
 if st.button("Generate"):
   response = client.chat.completions.create(
