@@ -4,36 +4,35 @@ st.set_page_config(page_title = "myapp_llm", layout = "centered")
 st.title("AI Interview Assistant")
 st.caption("Launched by Laxmi K S")
 st.caption("This application generates Questions and Answers for Interviews")
+```python
 st.sidebar.title("🚀 AI Interview Assistant")
 
 page = st.sidebar.radio(
-    "Navigation",
-    ["ℹ️ Info", "👤 My Profile"]
+    "Choose Page",
+    ["🏠 Info", "👤 My Profile"]
 )
-if page == "ℹ️ Info":
-    st.title("🤖 AI Interview Assistant")
-    st.write("Welcome to AI Interview Assistant!")
-    st.info("Generate interview questions and answers based on your selected job role and difficulty level.")
-  elif page == "👤 My Profile":
 
+if page == "🏠 Info":
+    st.title("🤖 AI Interview Assistant")
+    st.caption("Your Personal Interview Preparation Partner")
+    st.info("Prepare for your dream job with AI-generated interview questions and answers.")
+
+elif page == "👤 My Profile":
     st.title("✨ My Profile")
 
-    st.markdown("""
-    <div style="background-color:#172554;padding:25px;border-radius:15px;text-align:center;color:white;">
-        <h1>👩‍💻</h1>
-        <h2>Laxmi K S</h2>
-        <p>AI & ML Student | Future AI Engineer 🚀</p>
-    </div>
-    """, unsafe_allow_html=True)
+    st.markdown("## 👩‍💻 Laxmi K S")
+    st.write("🌟 Aspiring AI Engineer")
 
-    st.subheader("🎓 Academic Information")
+    st.divider()
 
-    st.write("**👤 Name:** Laxmi K S")
-    st.write("**🆔 USN:** 1SV24AI023")
-    st.write("**🏫 College:** Shridevi Institute of Engineering and Technology")
-    st.write("**💻 Department:** Artificial Intelligence and Machine Learning (AI&ML)")
+    st.subheader("🎓 Academic Details")
+    st.write("🆔 **USN:** 1SV24AI023")
+    st.write("🏫 **College:** Shridevi Institute of Engineering and Technology")
+    st.write("💻 **Department:** Artificial Intelligence & Machine Learning")
 
-    st.success("Dream • Learn • Build • Innovate 🚀")
+    st.divider()
+
+    st.success("💡 Learn Today | Lead Tomorrow 🚀")
 role = st.selectbox("Job role", ["Python Developer", "ML Developer", "Data Analyst", "Software Engineer", "Network Engineer"])
 difficulty = st.selectbox("Difficulty",["Beginner", "Intermediate", "Advanced"])
 mymodel = st.selectbox("Model", ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"])
